@@ -15,6 +15,19 @@ const MainProject = ({ project, index }: Props) => {
   const { title, image, liveUrl } = project;
   const { lqip } = image.asset.metadata;
 
+  const projectImage = (
+    <Image
+      className="w-full aspect-[2/1] rounded object-cover group-hover:animate-move-diagonal-up opacity-75 hover:opacity-100"
+      src={urlFor(image).width(1200).height(600).fit("crop").url()}
+      alt={image.alt ?? title}
+      width={1200}
+      height={600}
+      sizes="(min-width: 1024px) 600px, 100vw"
+      placeholder="blur"
+      blurDataURL={lqip}
+    />
+  );
+
   return (
     <div
       key={title}
@@ -27,17 +40,13 @@ const MainProject = ({ project, index }: Props) => {
             : "lg:col-start-6 lg:col-end-13"
         )}
       >
-        <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-          <Image
-            className="w-full aspect-[2/1] rounded object-cover group-hover:animate-move-diagonal-up opacity-75 hover:opacity-100"
-            src={urlFor(image).width(1200).height(600).fit("crop").url()}
-            alt={image.alt ?? title}
-            width={1200}
-            height={600}
-            placeholder="blur"
-            blurDataURL={lqip}
-          />
-        </a>
+        {liveUrl ? (
+          <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+            {projectImage}
+          </a>
+        ) : (
+          projectImage
+        )}
       </div>
       <div
         className={cn(
@@ -82,6 +91,7 @@ const MainProject = ({ project, index }: Props) => {
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${title} live site`}
                 className="text-muted-foreground hover:text-white hover:animate-move-up [&:not(:hover)]:animate-move-down"
               >
                 <Link size={20} />

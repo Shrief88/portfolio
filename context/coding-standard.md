@@ -47,7 +47,7 @@ There is no test framework and no Prettier config.
 - Props are a local `type Props = { ... }` declared above the component and destructured in the signature. Use `type`, not `interface`.
 - Server Components are the default. Add `"use client"` as the first line only when the component needs state, effects, browser APIs, Framer Motion, or Swiper.
 - Server-only data work goes in `src/lib/` behind `import "server-only"`, wrapped in React `cache()`, and is called from an async Server Component (see `getHomePage` in `src/lib/sanity/fetch.ts`).
-- Hooks that read browser state must return a stable SSR-safe value until hydration (see `useBreakPoint`).
+- Hooks that read browser state must return a stable SSR-safe value until hydration (for example, default to `false` and read `window` in `useEffect`).
 
 ## Content and data
 

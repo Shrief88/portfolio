@@ -38,6 +38,7 @@ const SocialMedia = ({ mode, links }: Props) => {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={link.name}
           className="text-muted-foreground hover:text-white hover:animate-move-up [&:not(:hover)]:animate-move-down"
           key={link.name}
         >

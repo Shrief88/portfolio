@@ -1,57 +1,58 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 import MaxWidthWrapper from "@/components/MaxWidthWrapper";
-import useBreakpoint from "@/hooks/useBreakPoint";
 import type { Hero as HeroData } from "@/lib/sanity/types";
+import { cn } from "@/lib/utils";
 
 type Props = {
   hero: HeroData;
 };
 
-const Hero = ({ hero }: Props) => {
-  // Tailwind "md" breakpoint
-  const isMobile = useBreakpoint("(max-width: 768px)");
-  const delay = isMobile ? 0.2 : 1;
+// CSS animation, not Framer Motion, so the fade-in starts as soon as the HTML
+// arrives instead of waiting for hydration (this paragraph is the mobile LCP).
+// Delays start at 0.2s on mobile and 1s from `md` up, 0.2s apart.
+const fadeUp = "animate-fade-up motion-reduce:animate-none";
 
+const Hero = ({ hero }: Props) => {
   return (
     <MaxWidthWrapper className="min-h-screen">
       <section className="flex flex-col justify-center items-start gap-6 max-w-[1000px] w-full">
-        <motion.p
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: delay, duration: 0.3 }}
-          className="font-fira text-foreground"
+        <p
+          className={cn(
+            fadeUp,
+            "[animation-delay:200ms] md:[animation-delay:1000ms]",
+            "font-fira text-foreground",
+          )}
         >
           Hi, my name is
-        </motion.p>
+        </p>
         <div className="flex flex-col gap-1">
-          <motion.h1
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: delay + 0.2, duration: 0.3 }}
-            className="text-primary-foreground text-4xl md:text-[80px] font-bold"
+          <h1
+            className={cn(
+              fadeUp,
+              "[animation-delay:400ms] md:[animation-delay:1200ms]",
+              "text-primary-foreground text-4xl md:text-[80px] font-bold",
+            )}
           >
             {hero.name}
-          </motion.h1>
-          <motion.h1
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: delay + 0.4, duration: 0.3 }}
-            className="text-secondary-foreground text-[60px] font-bold hidden md:block"
+          </h1>
+          <h1
+            className={cn(
+              fadeUp,
+              "[animation-delay:600ms] md:[animation-delay:1400ms]",
+              "text-secondary-foreground text-[60px] font-bold hidden md:block",
+            )}
           >
             {hero.title}
-          </motion.h1>
+          </h1>
         </div>
-        <motion.p
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: delay + 0.6, duration: 0.3 }}
-          className="text-muted-foreground max-w-[600px]"
+        <p
+          className={cn(
+            fadeUp,
+            "[animation-delay:800ms] md:[animation-delay:1600ms]",
+            "text-muted-foreground max-w-[600px]",
+          )}
         >
           {hero.description}
-        </motion.p>
+        </p>
       </section>
     </MaxWidthWrapper>
   );

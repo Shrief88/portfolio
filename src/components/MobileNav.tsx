@@ -24,7 +24,11 @@ const MobileNav = ({ items }: Props) => {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button size={"icon"} className={buttonVariants({ variant: "ghost" })}>
+        <Button
+          size={"icon"}
+          className={buttonVariants({ variant: "ghost" })}
+          aria-label="Open menu"
+        >
           <Menu className="cursor-pointer" />
         </Button>
       </SheetTrigger>
