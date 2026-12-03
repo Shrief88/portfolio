@@ -2,37 +2,13 @@
 
 The stack and the conventions this codebase already follows. Match them when adding or changing code.
 
-## Stack
-
-| Area | Tool |
-| --- | --- |
-| Framework | Next.js 15 (App Router), React 19 |
-| Language | TypeScript 5, `strict` mode |
-| Styling | Tailwind CSS v4 (CSS-first config, via `@tailwindcss/postcss`), `tailwindcss-animate` |
-| UI primitives | shadcn/ui (new-york style, neutral base color) on Radix UI (`dialog`, `slot`, `tabs`) |
-| Class utilities | `clsx` + `tailwind-merge` (through `cn()`), `class-variance-authority` for variants |
-| Animation | Framer Motion |
-| Icons | `lucide-react` |
-| Carousel | Swiper |
-| CMS | Sanity (`next-sanity` v11, embedded Studio at `/studio`) |
-| Images | `next/image` with Sanity CDN images and Sanity LQIP blur placeholders |
-| Fonts | `next/font/google`: Inter (`--font-inter`) and Fira Code (`--font-fira-code`) |
-| Linting | ESLint 9 flat config, extending `next/core-web-vitals` and `next/typescript` |
-| Hosting | Vercel |
-
-There is no test framework and no Prettier config.
+There is no test framework and no Prettier config. The stack is in `package.json`.
 
 ## Project layout
 
-- `src/app/`: App Router entry (`layout.tsx`, `page.tsx`, `globals.css`).
-- `src/components/sections/`: one component per page section.
-- `src/components/`: shared, non-section components (wrappers, nav, project cards).
-- `src/components/ui/`: shadcn-generated primitives. Add new ones with the shadcn CLI, which uses the aliases in `components.json`.
-- `src/hooks/`: custom hooks, named `useXxx.ts`.
-- `src/lib/`: utilities (`utils.ts` has `cn()`) and server helpers.
-- `src/lib/sanity/`: Sanity client, GROQ queries, fetch helper, hand-written types, `urlFor`.
-- `src/sanity/`: Studio schemas (`schemaTypes/`), env config, and the Studio client component.
-- `public/`: static assets (`me.jpeg`, resume PDF). Project images live in Sanity, not here.
+- `src/components/ui/` holds shadcn-generated primitives. Add new ones with the shadcn CLI, which uses the aliases in `components.json`.
+- `src/lib/sanity/` is the app side (client, GROQ queries, fetch helper, hand-written types, `urlFor`). `src/sanity/` is the Studio side (schemas in `schemaTypes/`, env config, Studio component). Don't mix them up.
+- Project images live in Sanity, not `public/`.
 
 ## Components
 
