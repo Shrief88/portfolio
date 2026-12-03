@@ -7,9 +7,11 @@ type Props = {
 };
 
 // CSS animation, not Framer Motion, so the fade-in starts as soon as the HTML
-// arrives instead of waiting for hydration (this paragraph is the mobile LCP).
-// Delays start at 0.2s on mobile and 1s from `md` up, 0.2s apart.
-const fadeUp = "animate-fade-up motion-reduce:animate-none";
+// arrives instead of waiting for hydration.
+// Delays start at 0.4s on mobile and 1s from `md` up, 0.2s apart.
+// Each fade lasts 0.5s on mobile and 0.3s from `md` up.
+const fadeUp =
+  "animate-fade-up [animation-duration:500ms] md:[animation-duration:300ms] motion-reduce:animate-none";
 
 const Hero = ({ hero }: Props) => {
   return (
@@ -18,7 +20,7 @@ const Hero = ({ hero }: Props) => {
         <p
           className={cn(
             fadeUp,
-            "[animation-delay:200ms] md:[animation-delay:1000ms]",
+            "[animation-delay:400ms] md:[animation-delay:1000ms]",
             "font-fira text-foreground",
           )}
         >
@@ -28,7 +30,7 @@ const Hero = ({ hero }: Props) => {
           <h1
             className={cn(
               fadeUp,
-              "[animation-delay:400ms] md:[animation-delay:1200ms]",
+              "[animation-delay:600ms] md:[animation-delay:1200ms]",
               "text-primary-foreground text-4xl md:text-[80px] font-bold",
             )}
           >
@@ -37,7 +39,7 @@ const Hero = ({ hero }: Props) => {
           <h1
             className={cn(
               fadeUp,
-              "[animation-delay:600ms] md:[animation-delay:1400ms]",
+              "[animation-delay:800ms] md:[animation-delay:1400ms]",
               "text-secondary-foreground text-[60px] font-bold hidden md:block",
             )}
           >
@@ -47,7 +49,7 @@ const Hero = ({ hero }: Props) => {
         <p
           className={cn(
             fadeUp,
-            "[animation-delay:800ms] md:[animation-delay:1600ms]",
+            "[animation-delay:1000ms] md:[animation-delay:1600ms]",
             "text-muted-foreground max-w-[600px]",
           )}
         >

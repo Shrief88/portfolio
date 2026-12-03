@@ -190,13 +190,16 @@
   --animate-move-diagonal-down: move-diagonal-down 0.2s ease-in-out forwards;
   --animate-fade-up: fade-up 0.3s ease-out both;
 
+  /* Fades the text color in from the background color instead of animating
+     opacity: Chrome ignores opacity-0 paints for LCP, so an opacity fade made
+     the hero report NO_LCP on mobile. The 100% frame leaves color out, so it
+     ends on each element's own text color. */
   @keyframes fade-up {
     0% {
-      opacity: 0;
+      color: var(--color-background);
       transform: translateY(20px);
     }
     100% {
-      opacity: 1;
       transform: translateY(0);
     }
   }
