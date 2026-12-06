@@ -8,7 +8,10 @@ Old session logs in `context/sessions/` may be outdated. Don't read or rely on t
 
 ## Commands
 
-There is no test suite. `npm run build` is the main type-check.
+- `npm run verify` runs lint, the production build (the type-check) and the Playwright smoke test. A PreToolUse hook (`.claude/hooks/verify-before-commit.sh`) runs it automatically before every `git commit` and blocks the commit if it fails, so there's no need to run it by hand.
+- `npm run test:smoke` runs only the smoke test (`tests/smoke.spec.ts`) against an existing build. Run `npm run build` first.
+- CI (`.github/workflows/ci.yml`) runs the same checks on every PR and push to `main`.
+- Adding, removing or renaming a section means updating the `sections` list in `tests/smoke.spec.ts`.
 
 ## Architecture
 

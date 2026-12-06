@@ -4,5 +4,20 @@
     "context7@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
     "sanity@claude-plugins-official": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify-before-commit.sh",
+            "timeout": 600,
+            "statusMessage": "Running lint, build and smoke test before commit…"
+          }
+        ]
+      }
+    ]
   }
 }

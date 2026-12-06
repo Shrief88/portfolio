@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "resume": "cd latex && latexmk -xelatex -interaction=nonstopmode -halt-on-error Sherif-Essam-Resume.tex && cp Sherif-Essam-Resume.pdf ../public/Sherif_Essam_Resume.pdf"
+    "resume": "cd latex && latexmk -xelatex -interaction=nonstopmode -halt-on-error Sherif-Essam-Resume.tex && cp Sherif-Essam-Resume.pdf ../public/Sherif_Essam_Resume.pdf",
+    "test:smoke": "playwright test",
+    "verify": "npm run lint && npm run build && npm run test:smoke"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.6",
@@ -32,6 +34,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

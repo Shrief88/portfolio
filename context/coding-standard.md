@@ -2,7 +2,7 @@
 
 The stack and the conventions this codebase already follows. Match them when adding or changing code.
 
-There is no test framework and no Prettier config. The stack is in `package.json`.
+There is no unit-test framework and no Prettier config. A Playwright smoke test lives in `tests/`. The stack is in `package.json`.
 
 ## Project layout
 
